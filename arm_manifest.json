@@ -8,7 +8,8 @@
       "改得对：每条修复有日志证据，包名与白名单映射和日志一致",
       "交得可用：交付可编辑 .tex 源码；未解决项显式标注不编造",
       "复现得了：引擎版本/逐轮 argv/轮次/epoch/源码哈希齐备，可逐字节重放"
-    ]
+    ],
+    "github_url": "https://github.com/lzr930/paper-latex-build-doctor"
   },
   "entrypoint": "scripts/run_all.py",
   "entrypoint_args": [
@@ -65,7 +66,8 @@
     "fixes": "examples/demo-case/output/fixes.json",
     "buildinfo": "examples/demo-case/output/buildinfo.json",
     "build_log": "examples/demo-case/output/build-log.txt",
-    "sources": "examples/demo-case/input/（5 个文件：case.json、task.md、template-notes.md、main.tex.txt、refs.bib.txt）"
+    "sources": "examples/demo-case/input/（5 个文件：case.json、task.md、template-notes.md、main.tex.txt、refs.bib.txt）",
+    "rubric_mapping": "references/quality-rubric.md（官方 15 评分点逐项对照证据）"
   },
   "trace": {
     "files": [],
@@ -74,6 +76,7 @@
   },
   "bundle_files": [
     "Dockerfile.txt",
+    "GITHUB_URL.txt",
     "README.md",
     "SKILL.md",
     "arm_manifest.json",
@@ -95,6 +98,7 @@
     "examples/demo-case/output/qa-report.json",
     "examples/demo-case/output/result.json",
     "references/output-contract.md",
+    "references/quality-rubric.md",
     "references/workflow.md",
     "requirements.txt",
     "results/run.txt",

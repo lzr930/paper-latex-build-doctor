@@ -7,6 +7,9 @@
 
 围绕「编译得通 / 改得对 / 交得可用 / 复现得了」四个核心问题的可调用 Skill。
 
+> 公开仓库：https://github.com/lzr930/paper-latex-build-doctor （与本包同步，评审无需登录即可查看全部脚本、demo 与实跑证据）。
+> 评分维度逐项对照表：`references/quality-rubric.md`；输出契约：`references/output-contract.md`。
+
 ## 快速开始
 
 ```bash
