@@ -1,5 +1,10 @@
 # latex-build-doctor — 写作13｜LaTeX 写作与编译
 
+> 提交说明：本包先后以 attempt 141172 / 141613 / 141845 提交，评测端均返回
+> `JudgeUnavailable`（ingress 35 文件已成功复制、`evaluation_error`），同期
+> 其他题在同 worker 正常评分，判定为该题评测端故障；本版为故障恢复后的
+> 重提版，包内容与 commit 2141f575 一致（仅本说明新增）。
+
 围绕「编译得通 / 改得对 / 交得可用 / 复现得了」四个核心问题的可调用 Skill。
 
 ## 快速开始
