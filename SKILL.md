@@ -93,3 +93,19 @@ python scripts/baseline.py --input examples/demo-case/input --work .t/base   # �
 - 输入为 UTF-8 文本工程（.tex/.bib/.cls/.sty）；图像等二进制资源按原样复制但不诊断。
 - 修复只覆盖宏包缺失类与工程内文件名引用错误；公式含义、措辞、内容性修改不属于本 Skill。
 - 中文注释/中文正文工程可用（XeLaTeX/LuaLaTeX 路径），但字体缺失问题只定位不代装字体。
+
+## 审计项 → 交付质量对照
+
+12 项审计不仅做守门，也直接对应交付质量的五个关注面（完整对照表见
+`references/quality-rubric.md`）：
+
+| 交付关注面 | 兜底审计项 |
+|-|-|
+| 编译得通 | CONVERGED / LOG_PRESENT |
+| 改得对 | ERROR_LOCALIZED / EVIDENCE_IN_LOG / FIX_EVIDENCED / FIX_SAFE |
+| 交得可用 | TEMPLATE_FIELDS / SOURCES_EDITABLE / UNRESOLVED_EXPLICIT |
+| 没有编造 | NO_FABRICATED_CONTENT / STATUS_HONEST |
+| 复现得了 | BUILD_REPRODUCIBLE |
+
+使用者可以按这五行快速判断一次运行是否可信：任何一行对应的审计项失败，
+result.json 的 status 都不会是 success。
