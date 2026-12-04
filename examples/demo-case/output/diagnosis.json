@@ -1,0 +1,311 @@
+{
+  "engine": "tectonic",
+  "compiled_ok": true,
+  "runs": [
+    {
+      "run": 1,
+      "exit_code": 1,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "log_span": [
+        1,
+        258
+      ],
+      "errors": [
+        "err_r1_01"
+      ],
+      "warnings": [
+        "warn_r1_01"
+      ],
+      "fixes_applied": [
+        "fix_cleveref_01"
+      ]
+    },
+    {
+      "run": 2,
+      "exit_code": 1,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "log_span": [
+        259,
+        542
+      ],
+      "errors": [
+        "err_r2_02"
+      ],
+      "warnings": [
+        "warn_r2_02",
+        "warn_r2_03",
+        "warn_r2_04",
+        "warn_r2_05"
+      ],
+      "fixes_applied": [
+        "fix_amssymb_01"
+      ]
+    },
+    {
+      "run": 3,
+      "exit_code": 1,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "log_span": [
+        543,
+        855
+      ],
+      "errors": [
+        "err_r3_03"
+      ],
+      "warnings": [
+        "warn_r3_06",
+        "warn_r3_07",
+        "warn_r3_08",
+        "warn_r3_09",
+        "warn_r3_10",
+        "warn_r3_11",
+        "warn_r3_12"
+      ],
+      "fixes_applied": [
+        "fix_booktabs_01"
+      ]
+    },
+    {
+      "run": 4,
+      "exit_code": 0,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "log_span": [
+        856,
+        1175
+      ],
+      "errors": [],
+      "warnings": [
+        "warn_r4_13",
+        "warn_r4_14"
+      ],
+      "fixes_applied": []
+    }
+  ],
+  "errors": [
+    {
+      "id": "err_r1_01",
+      "run": 1,
+      "severity": "error",
+      "class": "undefined_command",
+      "message": "Undefined control sequence.",
+      "file": "main.tex",
+      "line": 18,
+      "context": "Section~\\cref",
+      "primary": true,
+      "resolved_by": "fix_cleveref_01",
+      "log_span": [
+        1,
+        258
+      ]
+    },
+    {
+      "id": "err_r2_02",
+      "run": 2,
+      "severity": "error",
+      "class": "undefined_command",
+      "message": "Undefined control sequence.",
+      "file": "main.tex",
+      "line": 26,
+      "context": "\\mathcal{L} \\;=\\; \\mathbb",
+      "primary": true,
+      "resolved_by": "fix_amssymb_01",
+      "log_span": [
+        259,
+        542
+      ]
+    },
+    {
+      "id": "err_r3_03",
+      "run": 3,
+      "severity": "error",
+      "class": "undefined_command",
+      "message": "Undefined control sequence.",
+      "file": "main.tex",
+      "line": 38,
+      "context": "\\toprule",
+      "primary": true,
+      "resolved_by": "fix_booktabs_01",
+      "log_span": [
+        543,
+        855
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "id": "warn_r1_01",
+      "run": 1,
+      "severity": "warning",
+      "class": "undefined_citation",
+      "key": "velickovic2018",
+      "message": "citation `velickovic2018` undefined",
+      "file": "main.tex",
+      "line": 17
+    },
+    {
+      "id": "warn_r2_02",
+      "run": 2,
+      "severity": "warning",
+      "class": "undefined_citation",
+      "key": "velickovic2018",
+      "message": "citation `velickovic2018` undefined",
+      "file": "main.tex",
+      "line": 18
+    },
+    {
+      "id": "warn_r2_03",
+      "run": 2,
+      "severity": "warning",
+      "class": "undefined_reference",
+      "key": "sec:results",
+      "message": "reference `sec:results` undefined",
+      "file": "main.tex",
+      "line": 19
+    },
+    {
+      "id": "warn_r2_04",
+      "run": 2,
+      "severity": "warning",
+      "class": "undefined_reference",
+      "key": "eq:loss",
+      "message": "reference `eq:loss` undefined",
+      "file": "main.tex",
+      "line": 24
+    },
+    {
+      "id": "warn_r2_05",
+      "run": 2,
+      "severity": "warning",
+      "class": "overfull",
+      "message": "Overfull \\hbox (348.11pt too wide) at lines 18--22",
+      "file": "main.tex",
+      "line": 18
+    },
+    {
+      "id": "warn_r3_06",
+      "run": 3,
+      "severity": "warning",
+      "class": "undefined_citation",
+      "key": "velickovic2018",
+      "message": "citation `velickovic2018` undefined",
+      "file": "main.tex",
+      "line": 19
+    },
+    {
+      "id": "warn_r3_07",
+      "run": 3,
+      "severity": "warning",
+      "class": "undefined_reference",
+      "key": "sec:results",
+      "message": "reference `sec:results` undefined",
+      "file": "main.tex",
+      "line": 20
+    },
+    {
+      "id": "warn_r3_08",
+      "run": 3,
+      "severity": "warning",
+      "class": "undefined_reference",
+      "key": "eq:loss",
+      "message": "reference `eq:loss` undefined",
+      "file": "main.tex",
+      "line": 25
+    },
+    {
+      "id": "warn_r3_09",
+      "run": 3,
+      "severity": "warning",
+      "class": "undefined_reference",
+      "key": "tab:main",
+      "message": "reference `tab:main` undefined",
+      "file": "main.tex",
+      "line": 32
+    },
+    {
+      "id": "warn_r3_10",
+      "run": 3,
+      "severity": "warning",
+      "class": "undefined_citation",
+      "key": "velickovic2018",
+      "message": "citation `velickovic2018` undefined",
+      "file": "main.tex",
+      "line": 33
+    },
+    {
+      "id": "warn_r3_11",
+      "run": 3,
+      "severity": "warning",
+      "class": "undefined_citation",
+      "key": "missing2020",
+      "message": "citation `missing2020` undefined",
+      "file": "main.tex",
+      "line": 33
+    },
+    {
+      "id": "warn_r3_12",
+      "run": 3,
+      "severity": "warning",
+      "class": "overfull",
+      "message": "Overfull \\hbox (348.11pt too wide) at lines 19--23",
+      "file": "main.tex",
+      "line": 19
+    },
+    {
+      "id": "warn_r4_13",
+      "run": 4,
+      "severity": "warning",
+      "class": "undefined_citation",
+      "key": "missing2020",
+      "message": "citation `missing2020` undefined",
+      "file": "main.tex",
+      "line": 34
+    },
+    {
+      "id": "warn_r4_14",
+      "run": 4,
+      "severity": "warning",
+      "class": "overfull",
+      "message": "Overfull \\hbox (380.90pt too wide) at lines 20--24",
+      "file": "main.tex",
+      "line": 20
+    }
+  ],
+  "static_issues": [
+    {
+      "kind": "missing_bib_entry",
+      "file": "main.tex",
+      "line": 31,
+      "locator": "main.tex@31-31",
+      "detail": "cites `missing2020` which has no .bib entry (needs the author, not a fix)",
+      "id": "st_001"
+    },
+    {
+      "kind": "template_field_missing",
+      "file": "main.tex",
+      "line": null,
+      "locator": "main.tex@?",
+      "detail": "template requires \\keywords but it is absent from every source; needs the author's real content",
+      "id": "st_002"
+    }
+  ]
+}

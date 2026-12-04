@@ -1,0 +1,19 @@
+{
+  "case_id": "demo-latex-compact-2026",
+  "topic": "LaTeX 写作与编译",
+  "brief": "把一个带编译错误的 LaTeX 工程编译通过：错误定位到文件与行、修复留证据、不编造内容、构建方式可被他人重复。",
+  "output_contract": {
+    "build_report": "编译与修复报告（Markdown，可读）",
+    "diagnosis": "错误与警告清单：类别、消息、文件行定位、日志证据",
+    "fixes": "修复记录：改动前后、理由、日志证据 id",
+    "buildinfo": "可重复构建清单：引擎、版本、每轮命令、轮次、源码哈希",
+    "boundaries": "边界：未解决项、需人工确认项、材料缺口",
+    "qa_report": "运行与质量报告"
+  },
+  "constraints": {
+    "fixes_require_log_evidence": true,
+    "no_fabricated_content": true,
+    "unresolved_require_confirmation": true,
+    "record_reproducible_build": true
+  }
+}

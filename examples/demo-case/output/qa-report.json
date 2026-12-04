@@ -1,0 +1,122 @@
+{
+  "pipeline": [
+    "discover",
+    "staticcheck",
+    "compile",
+    "diagnose",
+    "fix",
+    "verify",
+    "buildinfo",
+    "audit",
+    "assemble"
+  ],
+  "engine": "tectonic",
+  "runs": 4,
+  "errors_total": 3,
+  "warnings_total": 14,
+  "fixes_applied": 3,
+  "compiled_ok": true,
+  "audit_total": 12,
+  "audit_errors": 0,
+  "audit_warnings": 0,
+  "audit_rows": [
+    {
+      "name": "LOG_PRESENT",
+      "ok": true,
+      "detail": "4 run headers verified"
+    },
+    {
+      "name": "ERROR_LOCALIZED",
+      "ok": true,
+      "detail": "5 entries located"
+    },
+    {
+      "name": "EVIDENCE_IN_LOG",
+      "ok": true,
+      "detail": "3 log-backed errors replayed"
+    },
+    {
+      "name": "FIX_EVIDENCED",
+      "ok": true,
+      "detail": "3 fixes replayed against input+output"
+    },
+    {
+      "name": "FIX_SAFE",
+      "ok": true,
+      "detail": "3 whitelist fixes"
+    },
+    {
+      "name": "UNRESOLVED_EXPLICIT",
+      "ok": true,
+      "detail": "2 unresolved items flagged"
+    },
+    {
+      "name": "CONVERGED",
+      "ok": true,
+      "detail": "final run exit 0 without errors or rerun warnings"
+    },
+    {
+      "name": "BUILD_REPRODUCIBLE",
+      "ok": true,
+      "detail": "engine=tectonic runs=4 sources=2 hashed"
+    },
+    {
+      "name": "SOURCES_EDITABLE",
+      "ok": true,
+      "detail": "2 sources retained"
+    },
+    {
+      "name": "NO_FABRICATED_CONTENT",
+      "ok": true,
+      "detail": "2 sources match input+recorded fixes"
+    },
+    {
+      "name": "TEMPLATE_FIELDS",
+      "ok": true,
+      "detail": "3 required fields checked"
+    },
+    {
+      "name": "STATUS_HONEST",
+      "ok": true,
+      "detail": "final compile passed"
+    }
+  ],
+  "actions": [
+    {
+      "step": "discover",
+      "note": "2 project sources"
+    },
+    {
+      "step": "discover",
+      "note": "main=main.tex class=article bib=1"
+    },
+    {
+      "step": "staticcheck",
+      "note": "2 issues"
+    },
+    {
+      "step": "compile",
+      "note": "engine=tectonic runs=4 errors=3 fixes=3"
+    },
+    {
+      "step": "diagnose",
+      "note": "3 errors, 14 warnings, 2 static issues"
+    },
+    {
+      "step": "fix",
+      "note": "3 applied, 0 deferred"
+    },
+    {
+      "step": "verify",
+      "note": "compiled_ok=True"
+    },
+    {
+      "step": "buildinfo",
+      "note": "4 runs, pdf=main.pdf"
+    },
+    {
+      "step": "audit",
+      "note": "12 checks, 0 error, 0 warning"
+    }
+  ]
+}

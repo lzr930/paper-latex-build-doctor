@@ -1,0 +1,92 @@
+{
+  "engine": "tectonic",
+  "engine_version": "tectonic 0.15.0Tectonic 0.15.0",
+  "source_date_epoch": "946684800",
+  "runs": [
+    {
+      "run": 1,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "exit_code": 1,
+      "log_span": [
+        1,
+        258
+      ],
+      "fixes_applied": [
+        "fix_cleveref_01"
+      ],
+      "bibtex": null
+    },
+    {
+      "run": 2,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "exit_code": 1,
+      "log_span": [
+        259,
+        542
+      ],
+      "fixes_applied": [
+        "fix_amssymb_01"
+      ],
+      "bibtex": null
+    },
+    {
+      "run": 3,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "exit_code": 1,
+      "log_span": [
+        543,
+        855
+      ],
+      "fixes_applied": [
+        "fix_booktabs_01"
+      ],
+      "bibtex": null
+    },
+    {
+      "run": 4,
+      "argv": [
+        "tectonic",
+        "--keep-logs",
+        "--keep-intermediates",
+        "main.tex"
+      ],
+      "exit_code": 0,
+      "log_span": [
+        856,
+        1175
+      ],
+      "fixes_applied": [],
+      "bibtex": null
+    }
+  ],
+  "run_count": 4,
+  "budget": {
+    "max_runs": 6,
+    "timeout_s": 150
+  },
+  "sources_sha256": {
+    "main.tex": "8a71e4844002399da97f60a49b5950e05f657ebfdf3fa040a2e1ae7286f7327d",
+    "refs.bib": "d3a8a89e3b0cf5d5ed0c30224f3c6cd2e27b53d7f75a18352dc5e032e7f75807"
+  },
+  "pdf": {
+    "name": "main.pdf",
+    "sha256": "279b7af5c1295a5614384167a64332a973815685448bfafae18a1fc149622598"
+  },
+  "main_file": "main.tex",
+  "class": "article"
+}

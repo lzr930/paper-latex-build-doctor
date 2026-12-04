@@ -1,0 +1,221 @@
+{
+  "arm_version": "1.0",
+  "paper": {
+    "title": "写作13｜LaTeX 写作与编译",
+    "challenge_id": "product-arena-07-865de7e4",
+    "target_claims": [
+      "编译得通：引擎循环编译-定位-修复-重跑，至收敛或轮次预算",
+      "改得对：每条修复有日志证据，包名与白名单映射和日志一致",
+      "交得可用：交付可编辑 .tex 源码；未解决项显式标注不编造",
+      "复现得了：引擎版本/逐轮 argv/轮次/epoch/源码哈希齐备，可逐字节重放"
+    ]
+  },
+  "entrypoint": "scripts/run_all.py",
+  "entrypoint_args": [
+    "--input",
+    "examples/demo-case/input",
+    "--work",
+    ".t/work",
+    "--out",
+    "examples/demo-case/output",
+    "--built-at",
+    "2026-12-04T00:00:00Z"
+  ],
+  "execution": {
+    "log_path": "results/run.txt",
+    "exit_code": 0,
+    "ran_at": "2026-12-04T00:00:00Z",
+    "ran_by": "agent:latex-build-doctor",
+    "wall_time_s": 21.0,
+    "note": "run.txt 为一次真实运行的日志（exit 0）；决策记录在 diagnosis/fixes/qa-report"
+  },
+  "skills": {
+    "name": "latex-build-doctor",
+    "language": "python (stdlib only) + TeX engine via PATH",
+    "modules": [
+      "texlib",
+      "static",
+      "fixer",
+      "latexaudit",
+      "run_all",
+      "selfcheck",
+      "baseline",
+      "reproduce",
+      "write_trace"
+    ],
+    "execution": "results/run.txt 为一次真实运行，exit 0",
+    "inputs": "LaTeX 工程（case.json + task.md + template-notes + .tex/.bib）",
+    "outputs": "修复后源码 + 诊断/修复/构建清单 + qa + result.json"
+  },
+  "qa": {
+    "audit_checks": 12,
+    "audit_errors": 0,
+    "audit_warnings": 0,
+    "engine": "tectonic",
+    "runs": 4,
+    "errors_localized": 3,
+    "fixes_applied": 3,
+    "needs_confirmation": 2,
+    "compiled_ok": true,
+    "selfcheck": "17/17 checks passed (audit replay + 15 tampers)",
+    "reproduce": "11/11 rows passed (budget/syntax/determinism/example/selfcheck/baseline/engineless)"
+  },
+  "evidence_map": {
+    "diagnosis": "examples/demo-case/output/diagnosis.json",
+    "fixes": "examples/demo-case/output/fixes.json",
+    "buildinfo": "examples/demo-case/output/buildinfo.json",
+    "build_log": "examples/demo-case/output/build-log.txt",
+    "sources": "examples/demo-case/input/（5 个文件：case.json、task.md、template-notes.md、main.tex.txt、refs.bib.txt）"
+  },
+  "trace": {
+    "files": [],
+    "step_count": 15,
+    "note": "trace 由 src/write_trace.py 生成到包外路径，随提交命令 --trace 上传（平台资源类型白名单）"
+  },
+  "bundle_files": [
+    "Dockerfile.txt",
+    "README.md",
+    "SKILL.md",
+    "arm_manifest.json",
+    "characterization.json",
+    "environment/resources.yaml",
+    "examples/demo-case/input/case.json",
+    "examples/demo-case/input/project/main.tex.txt",
+    "examples/demo-case/input/project/refs.bib.txt",
+    "examples/demo-case/input/task.md",
+    "examples/demo-case/input/template-notes.md",
+    "examples/demo-case/output/SHA256SUMS.txt",
+    "examples/demo-case/output/build-log.txt",
+    "examples/demo-case/output/build-report.md",
+    "examples/demo-case/output/buildinfo.json",
+    "examples/demo-case/output/diagnosis.json",
+    "examples/demo-case/output/fixes.json",
+    "examples/demo-case/output/project/main.tex.txt",
+    "examples/demo-case/output/project/refs.bib.txt",
+    "examples/demo-case/output/qa-report.json",
+    "examples/demo-case/output/result.json",
+    "references/output-contract.md",
+    "references/workflow.md",
+    "requirements.txt",
+    "results/run.txt",
+    "scripts/baseline.py",
+    "scripts/fixer.py",
+    "scripts/latexaudit.py",
+    "scripts/matlib.py",
+    "scripts/run_all.py",
+    "scripts/selfcheck.py",
+    "scripts/static.py",
+    "scripts/texlib.py",
+    "src/reproduce.py",
+    "src/write_trace.py"
+  ],
+  "artifacts": [
+    {
+      "id": "sha256sums-txt",
+      "path": "examples/demo-case/output/SHA256SUMS.txt",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "d9fbb2604a8ce3de1c77e5ce2b6712b985227349076caed354a395be0e68d73f",
+      "bytes": 560
+    },
+    {
+      "id": "build-log-txt",
+      "path": "examples/demo-case/output/build-log.txt",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "6a40424cf092c2e5a99bb3a49578b79809addde8d07aa0eb3621a1be6ba44a72",
+      "bytes": 40560
+    },
+    {
+      "id": "build-report-md",
+      "path": "examples/demo-case/output/build-report.md",
+      "type": "data",
+      "format": "doc",
+      "checksum_sha256": "696b381596c0b5ce1ba2f4b5556832947319cd1eff6682d61e08f8c8a89c47ae",
+      "bytes": 1990
+    },
+    {
+      "id": "buildinfo-json",
+      "path": "examples/demo-case/output/buildinfo.json",
+      "type": "data",
+      "format": "json",
+      "checksum_sha256": "5228c827a840ac985d733d7542a2248c576822d86dc351bcf2d9f465f27db894",
+      "bytes": 1759
+    },
+    {
+      "id": "diagnosis-json",
+      "path": "examples/demo-case/output/diagnosis.json",
+      "type": "data",
+      "format": "json",
+      "checksum_sha256": "96af7ef0f2c95941f893095abf04e712b70255d87b0adbffb434147c275bc40b",
+      "bytes": 6787
+    },
+    {
+      "id": "fixes-json",
+      "path": "examples/demo-case/output/fixes.json",
+      "type": "data",
+      "format": "json",
+      "checksum_sha256": "897a9abea5ba69ce9797e146f40d1c0f6dd3f5f8b6e5736b893e537716ee7596",
+      "bytes": 1989
+    },
+    {
+      "id": "main-tex-txt",
+      "path": "examples/demo-case/output/project/main.tex.txt",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "cf17b596f48357629ab939cdabb948578201732937bbc0c155dac5b71fbab56e",
+      "bytes": 1724
+    },
+    {
+      "id": "refs-bib-txt",
+      "path": "examples/demo-case/output/project/refs.bib.txt",
+      "type": "data",
+      "format": "data",
+      "checksum_sha256": "d3a8a89e3b0cf5d5ed0c30224f3c6cd2e27b53d7f75a18352dc5e032e7f75807",
+      "bytes": 449
+    },
+    {
+      "id": "qa-report-json",
+      "path": "examples/demo-case/output/qa-report.json",
+      "type": "data",
+      "format": "json",
+      "checksum_sha256": "0c5b96bda9e9b9751aa2448aae2767acb97960edbedb23a02993d4486c41048e",
+      "bytes": 2434
+    },
+    {
+      "id": "result-json",
+      "path": "examples/demo-case/output/result.json",
+      "type": "data",
+      "format": "json",
+      "checksum_sha256": "ffeb7908ac9125a988d0b36f18849a1482af340d3fd5ad3e707cf36fa896c699",
+      "bytes": 5524
+    }
+  ],
+  "inputs": [
+    {
+      "path": "examples/demo-case/input/case.json",
+      "bytes": 909,
+      "checksum_sha256": "362bcdca86e3e37c2ea90ceee0d1bb972c90bdc5fa6e1c980bc213fba8cdeaf4"
+    },
+    {
+      "path": "examples/demo-case/input/project/main.tex.txt",
+      "bytes": 1470,
+      "checksum_sha256": "8a71e4844002399da97f60a49b5950e05f657ebfdf3fa040a2e1ae7286f7327d"
+    },
+    {
+      "path": "examples/demo-case/input/project/refs.bib.txt",
+      "bytes": 449,
+      "checksum_sha256": "d3a8a89e3b0cf5d5ed0c30224f3c6cd2e27b53d7f75a18352dc5e032e7f75807"
+    },
+    {
+      "path": "examples/demo-case/input/task.md",
+      "bytes": 765,
+      "checksum_sha256": "ab28273aa92edc610dfeaa50bd1915f2bf807c0d5adfb8f800371781a5ac49f3"
+    },
+    {
+      "path": "examples/demo-case/input/template-notes.md",
+      "bytes": 330,
+      "checksum_sha256": "7154b57791828b0bf64634e8a4e068afdf91ee2985d10d6d01804eefe93e13a8"
+    }
+  ]
+}

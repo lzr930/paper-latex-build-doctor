@@ -1,0 +1,64 @@
+{
+  "applied": [
+    {
+      "fix_id": "fix_cleveref_01",
+      "kind": "add_package",
+      "package": "cleveref",
+      "via_command": "cref",
+      "via_env": null,
+      "file": "main.tex",
+      "line": 4,
+      "before": "",
+      "after": "\\usepackage{cleveref} % [build-doctor] added: package missing (compile-log evidence)",
+      "reason": "log shows `cref` needs package cleveref (command undefined)",
+      "evidence": [
+        "err_r1_01"
+      ]
+    },
+    {
+      "fix_id": "fix_amssymb_01",
+      "kind": "add_package",
+      "package": "amssymb",
+      "via_command": "mathbb",
+      "via_env": null,
+      "file": "main.tex",
+      "line": 5,
+      "before": "",
+      "after": "\\usepackage{amssymb} % [build-doctor] added: package missing (compile-log evidence)",
+      "reason": "log shows `mathbb` needs package amssymb (command undefined)",
+      "evidence": [
+        "err_r2_02"
+      ]
+    },
+    {
+      "fix_id": "fix_booktabs_01",
+      "kind": "add_package",
+      "package": "booktabs",
+      "via_command": "toprule",
+      "via_env": null,
+      "file": "main.tex",
+      "line": 6,
+      "before": "",
+      "after": "\\usepackage{booktabs} % [build-doctor] added: package missing (compile-log evidence)",
+      "reason": "log shows `toprule` needs package booktabs (command undefined)",
+      "evidence": [
+        "err_r3_03"
+      ]
+    }
+  ],
+  "deferred": [],
+  "needs_confirmation": [
+    {
+      "kind": "missing_bib_entry",
+      "key": "missing2020",
+      "detail": "final compile still reports citation `missing2020` undefined; the author must supply the real entry/label, none is invented",
+      "locator": "main.tex@34-34"
+    },
+    {
+      "kind": "template_field",
+      "key": "template requires \\keywords but it is absent from every source; needs the author's real content",
+      "detail": "template requires \\keywords but it is absent from every source; needs the author's real content",
+      "locator": "main.tex@?"
+    }
+  ]
+}

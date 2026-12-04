@@ -1,0 +1,127 @@
+{
+  "deviations_from_paper": [
+    {
+      "target": "改得对 / fixes with log evidence",
+      "metric": "FIX_EVIDENCED + FIX_SAFE audit",
+      "actual_value": {
+        "fixes_applied": 3,
+        "fixes_with_evidence": 3,
+        "audit_errors": 0
+      },
+      "reference_value": {
+        "fixes_applied": 0,
+        "audit_errors": 6
+      },
+      "tolerance": 0,
+      "score": 1.0,
+      "evidence_artifact": "fixes-json",
+      "explanation": "3 个修复全部引用日志错误 id 并通过输入/输出双侧行重放；朴素基线（停在第一条错误）6 项审计失败."
+    },
+    {
+      "target": "编译得通 / error localization beyond the first message",
+      "metric": "ERROR_LOCALIZED",
+      "actual_value": {
+        "errors": 3,
+        "localized": 3,
+        "runs": 4
+      },
+      "reference_value": {
+        "errors_reported": 1,
+        "localized": 0
+      },
+      "tolerance": 0,
+      "score": 1.0,
+      "evidence_artifact": "diagnosis-json",
+      "explanation": "基线只报第一条消息且无 file@line；本管线 3 个错误（\\cref、\\mathbb、\\toprule）全部定位到文件行并逐轮修复至 exit 0."
+    },
+    {
+      "target": "交得可用 / unresolved items not fabricated",
+      "metric": "UNRESOLVED_EXPLICIT",
+      "actual_value": {
+        "needs_confirmation": 2
+      },
+      "reference_value": {
+        "needs_confirmation": 0
+      },
+      "tolerance": 0,
+      "score": 1.0,
+      "evidence_artifact": "result-json",
+      "explanation": "缺失 bib 条目 missing2020 与模板必填 \\keywords 显式标注交作者；NO_FABRICATED_CONTENT 证明输出源码 ≡ 输入源码 + 已记录修复."
+    }
+  ],
+  "envelope": [
+    {
+      "param": "compile_rounds",
+      "min": 1,
+      "max": 6,
+      "unit": "runs",
+      "tested": true
+    },
+    {
+      "param": "errors_localized",
+      "min": 0,
+      "max": 3,
+      "unit": "entries",
+      "tested": true
+    },
+    {
+      "param": "fix_kinds",
+      "min": 1,
+      "max": 2,
+      "unit": "add_package / rename_file",
+      "tested": true
+    },
+    {
+      "param": "engines",
+      "min": 1,
+      "max": 5,
+      "unit": "latexmk/pdflatex/xelatex/lualatex/tectonic",
+      "tested": false
+    }
+  ],
+  "failure_modes": [
+    {
+      "condition": "机器无 TeX 引擎",
+      "symptom": "status=partial；静态诊断照常产出；gaps 写明 compile 未执行",
+      "evidence_artifact": "reproduce engineless row"
+    },
+    {
+      "condition": "未定义引用持续到最终轮",
+      "symptom": "循环停止（rerun 无济于事），列入需人工确认，不编造条目",
+      "evidence_artifact": "fixes-json needs_confirmation"
+    },
+    {
+      "condition": "错误根因在白名单修复集之外",
+      "symptom": "deferred 记录 + 需人工确认；CONVERGED 审计禁止无标注的失败",
+      "evidence_artifact": "selfcheck tamper 14"
+    },
+    {
+      "condition": "修复后源码与日志不一致",
+      "symptom": "FIX_EVIDENCED 审计失败 → status=partial",
+      "evidence_artifact": "selfcheck tamper 5"
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "引擎类型",
+      "range": "tectonic（首个错误即停）vs nonstopmode 引擎（单轮多错误）",
+      "outcome_metric": "compiled_ok",
+      "outcome_range": "两种形态下均收敛（tectonic 实测 4 轮）",
+      "evidence_trace": "examples/demo-case/output/build-log.txt"
+    },
+    {
+      "param": "工程目录层级",
+      "range": "顶层 / 子目录（project/）",
+      "outcome_metric": "project_map",
+      "outcome_range": "公共前缀剥离后 rel 一致，审计重放不受影响",
+      "evidence_trace": "scripts/run_all.py discover"
+    },
+    {
+      "param": "陈旧中间产物",
+      "range": "fresh work dir / reused work dir",
+      "outcome_metric": "deterministic two runs",
+      "outcome_range": "clean_intermediates 后逐字节一致",
+      "evidence_trace": ".t/reproduce-report.json"
+    }
+  ]
+}

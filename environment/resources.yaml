@@ -1,0 +1,36 @@
+# runtime contract (pinned image: scientific-python + latex-compiler)
+image: scientific-python
+entry: scripts/run_all.py
+args:
+  - --input /input            # case.json + task.md + template-notes + 工程源码(.tex.txt 形式)
+  - --work /app/work          # 编译在这里发生；中间产物与 PDF 作为运行时产物保留
+  - --out /app/output         # 修复后源码 + 诊断/修复/构建清单 + result.json
+  - --built-at <fixed>        # 固定后两次运行逐字节一致
+
+engines: [latexmk, pdflatex, xelatex, lualatex, tectonic]   # 按序探测，命中即用
+env:
+  SOURCE_DATE_EPOCH: "946684800"   # 固定 PDF 创建时间，保证可复现
+dependencies: stdlib-only         # python 部分零依赖；TeX 引擎来自镜像 latex-compiler 工具
+runtime:
+  python: ">=3.9"
+outputs:
+  - project/            # 修复后的可编辑 .tex/.bib 源码
+  - build-report.md     # 编译与修复报告
+  - diagnosis.json      # 错误/警告定位与日志证据
+  - fixes.json          # 修复记录 + 需人工确认
+  - buildinfo.json      # 可重复构建清单
+  - qa-report.json      # 审计逐项结果
+  - result.json         # 结果契约（case_id + output_contract 全部字段）
+  - SHA256SUMS(.txt)    # 产物哈希（运行时名 SHA256SUMS，随包以 .txt 后缀提交）
+package_check:
+  command: python src/reproduce.py
+  expect: "11/11 rows passed"         # 预算/语法/两轮一致/示例一致/自查/基线/无引擎路径
+selfcheck:
+  command: python scripts/selfcheck.py --input examples/demo-case/input
+  expect: "17/17 checks passed"       # 审计重放 + 15 篡改负例（无需 TeX 引擎）
+
+budget:
+  files: 50                  # 平台静态资源上限
+  file_bytes: 500KB
+  total_bytes: 2MB
+  types_allowlist: [".md", ".json", ".py", ".yaml", ".txt", ".csv"]

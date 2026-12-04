@@ -1,0 +1,19 @@
+# LaTeX build-doctor — pinned image layout
+#
+# The evaluation image (scientific-python + latex-compiler) already ships a
+# TeX engine; nothing here needs to be built. This file documents the layout
+# and ships as Dockerfile.txt because the platform resource whitelist only
+# accepts text extensions.
+#
+# runtime layout:
+#   /input            case.json, task.md, template-notes.md, project sources
+#                     (bundle form: main.tex.txt / refs.bib.txt, restored at
+#                     runtime by scripts/run_all.py discover)
+#   /app/work         compile happens here; intermediates (.aux/.log/.pdf/...)
+#                     are retained here as runtime artifacts
+#   /app/output       fixed sources (project/), diagnosis/fixes/buildinfo,
+#                     build-report.md, qa-report.json, result.json, SHA256SUMS
+#   /skills/weekly-skill   this skill installed by the evaluator
+#
+# engine probe order: latexmk, pdflatex, xelatex, lualatex, tectonic
+# deterministic builds: SOURCE_DATE_EPOCH=946684800 is set for every run

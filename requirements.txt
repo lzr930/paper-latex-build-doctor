@@ -1,0 +1,17 @@
+# LaTeX build-doctor — minimal dependency notes
+
+Python side: stdlib only (no pip installs needed).
+
+TeX engine: provided by the pinned image's latex-compiler tool. The pipeline
+probes, in order:
+
+    latexmk, pdflatex, xelatex, lualatex, tectonic
+
+Any one of them suffices. Without a TeX engine the pipeline still runs the
+static diagnosis and returns status=partial with an explicit gap — it never
+pretends a build happened.
+
+Determinism: all engine invocations run with SOURCE_DATE_EPOCH=946684800
+(honoured by TeX Live >= 2016 and tectonic) so PDF creation dates are fixed.
+
+Per-run timeout 150 s; run budget 6 compile rounds (900 s platform budget).

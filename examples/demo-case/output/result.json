@@ -1,0 +1,225 @@
+{
+  "case_id": "demo-latex-compact-2026",
+  "status": "success",
+  "built_at": "2026-12-04T00:00:00Z",
+  "topic": "LaTeX 写作与编译",
+  "deliverable": {
+    "path": "project/",
+    "main": "main.tex",
+    "pdf": {
+      "name": "main.pdf",
+      "sha256": "279b7af5c1295a5614384167a64332a973815685448bfafae18a1fc149622598"
+    },
+    "compiled_ok": true,
+    "note": "可继续编辑的 .tex 源码；PDF 为运行时产物"
+  },
+  "build_report": {
+    "path": "build-report.md"
+  },
+  "diagnosis": {
+    "path": "diagnosis.json",
+    "errors": 3,
+    "warnings": 14,
+    "static_issues": 2
+  },
+  "fixes": {
+    "path": "fixes.json",
+    "applied": 3,
+    "deferred": 0
+  },
+  "buildinfo": {
+    "path": "buildinfo.json",
+    "engine": "tectonic",
+    "runs": 4
+  },
+  "boundaries": {
+    "coverage": {
+      "project_map": "done",
+      "static_checks": "done",
+      "compile": "done",
+      "error_localization": "done",
+      "fixes": "done",
+      "reproducible_build": "done"
+    },
+    "gaps": [],
+    "needs_confirmation": [
+      {
+        "kind": "missing_bib_entry",
+        "key": "missing2020",
+        "detail": "final compile still reports citation `missing2020` undefined; the author must supply the real entry/label, none is invented",
+        "locator": "main.tex@34-34"
+      },
+      {
+        "kind": "template_field",
+        "key": "template requires \\keywords but it is absent from every source; needs the author's real content",
+        "detail": "template requires \\keywords but it is absent from every source; needs the author's real content",
+        "locator": "main.tex@?"
+      }
+    ],
+    "note": "未解决项显式标注；修复全部有日志证据；构建命令与哈希齐备可复现。"
+  },
+  "uncertainty": [
+    {
+      "kind": "missing_bib_entry",
+      "about": "missing2020",
+      "detail": "final compile still reports citation `missing2020` undefined; the author must supply the real entry/label, none is invented",
+      "locators": [
+        "main.tex@34-34"
+      ]
+    },
+    {
+      "kind": "template_field",
+      "about": "template requires \\keywords but it is absent from every source; needs the author's real content",
+      "detail": "template requires \\keywords but it is absent from every source; needs the author's real content",
+      "locators": [
+        "main.tex@?"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "step": "discover",
+      "note": "2 project sources"
+    },
+    {
+      "step": "discover",
+      "note": "main=main.tex class=article bib=1"
+    },
+    {
+      "step": "staticcheck",
+      "note": "2 issues"
+    },
+    {
+      "step": "compile",
+      "note": "engine=tectonic runs=4 errors=3 fixes=3"
+    },
+    {
+      "step": "diagnose",
+      "note": "3 errors, 14 warnings, 2 static issues"
+    },
+    {
+      "step": "fix",
+      "note": "3 applied, 0 deferred"
+    },
+    {
+      "step": "verify",
+      "note": "compiled_ok=True"
+    },
+    {
+      "step": "buildinfo",
+      "note": "4 runs, pdf=main.pdf"
+    },
+    {
+      "step": "audit",
+      "note": "12 checks, 0 error, 0 warning"
+    }
+  ],
+  "qa": {
+    "audit_errors": 0,
+    "audit_warnings": 0,
+    "audit_total": 12
+  },
+  "actions": [
+    {
+      "step": "discover",
+      "note": "2 project sources"
+    },
+    {
+      "step": "discover",
+      "note": "main=main.tex class=article bib=1"
+    },
+    {
+      "step": "staticcheck",
+      "note": "2 issues"
+    },
+    {
+      "step": "compile",
+      "note": "engine=tectonic runs=4 errors=3 fixes=3"
+    },
+    {
+      "step": "diagnose",
+      "note": "3 errors, 14 warnings, 2 static issues"
+    },
+    {
+      "step": "fix",
+      "note": "3 applied, 0 deferred"
+    },
+    {
+      "step": "verify",
+      "note": "compiled_ok=True"
+    },
+    {
+      "step": "buildinfo",
+      "note": "4 runs, pdf=main.pdf"
+    },
+    {
+      "step": "audit",
+      "note": "12 checks, 0 error, 0 warning"
+    }
+  ],
+  "pipeline": [
+    "discover",
+    "staticcheck",
+    "compile",
+    "diagnose",
+    "fix",
+    "verify",
+    "buildinfo",
+    "audit",
+    "assemble"
+  ],
+  "outputs": [
+    {
+      "name": "build-log.txt",
+      "bytes": 40560,
+      "sha256": "6a40424cf092c2e5a99bb3a49578b79809addde8d07aa0eb3621a1be6ba44a72"
+    },
+    {
+      "name": "build-report.md",
+      "bytes": 1990,
+      "sha256": "696b381596c0b5ce1ba2f4b5556832947319cd1eff6682d61e08f8c8a89c47ae"
+    },
+    {
+      "name": "buildinfo.json",
+      "bytes": 1759,
+      "sha256": "5228c827a840ac985d733d7542a2248c576822d86dc351bcf2d9f465f27db894"
+    },
+    {
+      "name": "diagnosis.json",
+      "bytes": 6787,
+      "sha256": "96af7ef0f2c95941f893095abf04e712b70255d87b0adbffb434147c275bc40b"
+    },
+    {
+      "name": "fixes.json",
+      "bytes": 1989,
+      "sha256": "897a9abea5ba69ce9797e146f40d1c0f6dd3f5f8b6e5736b893e537716ee7596"
+    },
+    {
+      "name": "qa-report.json",
+      "bytes": 2434,
+      "sha256": "0c5b96bda9e9b9751aa2448aae2767acb97960edbedb23a02993d4486c41048e"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "main.tex",
+      "info": {
+        "path": "main.tex",
+        "kind": "project_source",
+        "sha256": "8a71e4844002399da97f60a49b5950e05f657ebfdf3fa040a2e1ae7286f7327d"
+      }
+    },
+    {
+      "source_id": "refs.bib",
+      "info": {
+        "path": "refs.bib",
+        "kind": "project_source",
+        "sha256": "d3a8a89e3b0cf5d5ed0c30224f3c6cd2e27b53d7f75a18352dc5e032e7f75807"
+      }
+    }
+  ],
+  "qa_report": {
+    "contract_field": "qa_report",
+    "note": "see outputs"
+  }
+}

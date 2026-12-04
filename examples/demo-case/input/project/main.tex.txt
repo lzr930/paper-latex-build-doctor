@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{A Compact Study of Graph Attention Networks}
+\author{L. Zhang}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study attention-based aggregation on small citation graphs and report a
+compact reproduction with error localization and reproducible build records.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Attention mechanisms weight neighbours adaptively \cite{velickovic2018}.
+Section~\cref{sec:results} reports the comparison against the published
+numbers. The complete artifact, including code, is available at
+\texttt{https://example.org/very/long/path/to/graph-attention-networks-artifact-repository-v2-source-archive}.
+
+\section{Method}
+Training minimizes the reconstruction loss in \cref{eq:loss}:
+\begin{equation}\label{eq:loss}
+  \mathcal{L} \;=\; \mathbb{E}_{(u,v)\in\mathcal{E}}
+  \left[\, \lVert \mathbf{h}_u - \mathbf{h}_v \rVert_2^2 \,\right].
+\end{equation}
+
+\section{Results}\label{sec:results}
+Table~\ref{tab:main} reports the main comparison, extending
+\cite{velickovic2018} and \cite{missing2020}.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Model & EM & F1 & Params & Note \\
+\midrule
+GAT  & 54.2 & 72.6 & 14.8M & published \\
+Ours & 58.9 & 76.1 & 15.2M & +4.7 EM \\
+\bottomrule
+\end{tabular}
+\caption{Main results on the compact citation graph.}
+\label{tab:main}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
